@@ -88,7 +88,7 @@ body {
 
 .hero-top {
   max-width: 1110px;
-  margin: 70px auto 0;
+  margin: 0 auto 0;
   padding: 0 20px;
   display: flex;
   align-items: center;
@@ -234,13 +234,14 @@ body {
   content: "";
   position: absolute;
   top: 50%;
-  left: 0;
-  width: 100%;
+  left: 190px;              
+  width: calc(100% - 380px);
   height: 8px;
   background-color: #2bd0d0;
   transform: translateY(-50%);
   z-index: 0;
 }
+
 
 .card-first,
 .card-second,
@@ -294,12 +295,26 @@ body {
   line-height: 26px;
   color: #9e9aa8;
 }
-
 /* ===== CTA ===== */
 .cta-section {
-  padding: 57px 20px;
+  position: relative;
+  padding: 90px 20px;
   text-align: center;
-  justify-content: center;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #3a3054 url("./assets/CTA.svg") no-repeat center/cover;
+  z-index: 0;
+}
+
+.cta-section h2,
+.cta-btn {
+  position: relative;
+  z-index: 1;
 }
 
 .cta-section h2 {
